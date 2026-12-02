@@ -6108,3 +6108,16 @@ bunkr.*##body > a[target="_blank"][style*="position"]
 bunkr.*##iframe[style*="opacity: 0"]
 ! # Keep the old image rule
 ||cheahmruzo.in^$all
+
+! ## Bunkr in-page gif ad (2026-12-01) ##
+! # Block the image file on any domain using this path
+/static/image/pn/*$image,domain=bunkr.*|bunkrr.*
+! # Hide the image and whatever box it sits in
+bunkr.*##img[src*="/static/image/pn/"]
+bunkr.*##a:has(img[src*="/static/image/pn/"])
+bunkr.*##div:has(> img[src*="/static/image/pn/"])
+bunkr.*##div:has(> a > img[src*="/static/image/pn/"])
+bunkr.*##[style*="/static/image/pn/"]
+bunkr.*##div[style*="position: fixed"]:has(img[src$=".gif"])
+bunkrr.*##img[src*="/static/image/pn/"]
+bunkrr.*##div[style*="position: fixed"]:has(img[src$=".gif"])
