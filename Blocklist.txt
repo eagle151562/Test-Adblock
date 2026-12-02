@@ -6094,3 +6094,17 @@ mega.nz###commercial-wrapper-webfilinkb
 ||cheahmruzo.in^$all
 ||cheahmruzo.in^$popup
 ||cheahmruzo.in/static/image/pn/$image,third-party
+
+! ## Bunkr popup / clickjack fix (2026-12-01) ##
+! # Kill window.open popups and popunders
+bunkr.*##+js(nowoif)
+bunkrr.*##+js(nowoif)
+! # Strip click/mousedown hijack listeners
+bunkr.*##+js(aeld, /^(?:click|mousedown|pointerdown)$/, /window\.open|popunder|_0x/)
+bunkrr.*##+js(aeld, /^(?:click|mousedown|pointerdown)$/, /window\.open|popunder|_0x/)
+! # Remove invisible full-page overlay that catches the first tap
+bunkr.*##body > div[style*="z-index"][style*="position: fixed"]:not([class])
+bunkr.*##body > a[target="_blank"][style*="position"]
+bunkr.*##iframe[style*="opacity: 0"]
+! # Keep the old image rule
+||cheahmruzo.in^$all
